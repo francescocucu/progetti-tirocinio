@@ -11,15 +11,13 @@ import com.esame.vacanze.entity.Struttura;
 @Repository
 public interface StrutturaRepository extends JpaRepository<Struttura, Integer>{
 
-    public Optional<Struttura> findByNome(String nome);  // punto 3b: strutture per fascia
+    public Optional<Struttura> findByNome(String nome);  // punti 3c e 3d: cerca per nome
 
 
-    public List<Struttura> findByFascia(Integer fascia); // punti 3c e 3d: cerca per nome
+    public List<Struttura> findByFascia(Integer fascia); // punto 3b: strutture per fascia 
 
 /*findByFascia restituisce una lista, perché le strutture con 3 stelle possono essere tante;
 findByNome restituisce un Optional, perché il nome è unico: al massimo una struttura.*/
 
-
-    public void deletedeleteByNome (String nome);
 
 }

@@ -29,7 +29,7 @@ CREATE TABLE `autori` (
   `data_nascita` date DEFAULT NULL,
   `nazionalita` varchar(100) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -107,7 +107,7 @@ CREATE TABLE `generi` (
   `id` int NOT NULL AUTO_INCREMENT,
   `nome` varchar(100) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -116,7 +116,7 @@ CREATE TABLE `generi` (
 
 LOCK TABLES `generi` WRITE;
 /*!40000 ALTER TABLE `generi` DISABLE KEYS */;
-INSERT INTO `generi` VALUES (1,'Poesia'),(2,'Giallo'),(3,'Fantastico'),(4,'Fantascienza'),(5,'Horror'),(6,'Storico'),(7,'Biografia'),(8,'Saggio'),(9,'Avventura'),(10,'Novelle'),(11,'Psicologico'),(12,'Formazione'),(13,'Sentimentale'),(14,'Realista'),(15,'Satira'),(16,'Realismo magico'),(17,'Fantasy');
+INSERT INTO `generi` VALUES (1,'Poesia'),(2,'Giallo'),(3,'Fantastico'),(4,'Fantascienza'),(5,'Horror'),(6,'Storico'),(7,'Biografia'),(8,'Saggio'),(9,'Avventura'),(10,'Novelle'),(11,'Psicologico'),(12,'Formazione'),(13,'Sentimentale'),(14,'Realista'),(15,'Satira'),(16,'Realismo magico'),(17,'Fantasy'),(20,'Weird'),(21,'Weird');
 /*!40000 ALTER TABLE `generi` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -135,7 +135,7 @@ CREATE TABLE `libri` (
   PRIMARY KEY (`id`),
   KEY `id_genere` (`id_genere`),
   CONSTRAINT `libri_ibfk_1` FOREIGN KEY (`id_genere`) REFERENCES `generi` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=30 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=33 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -144,7 +144,7 @@ CREATE TABLE `libri` (
 
 LOCK TABLES `libri` WRITE;
 /*!40000 ALTER TABLE `libri` DISABLE KEYS */;
-INSERT INTO `libri` VALUES (1,'La Divina Commedia',1,1321),(2,'Decameron',10,1353),(3,'I promessi sposi',6,1827),(4,'Canti',1,1831),(5,'Il fu Mattia Pascal',11,1904),(6,'Uno, nessuno e centomila',11,1926),(7,'L\'isola di Arturo',12,1957),(8,'La Storia',6,1974),(9,'Il barone rampante',3,1957),(10,'Il visconte dimezzato',3,1952),(11,'Il nome della rosa',2,1980),(12,'Il pendolo di Foucault',2,1988),(13,'Don Chisciotte della Mancia',9,1605),(14,'Orgoglio e pregiudizio',13,1813),(15,'Oliver Twist',14,1838),(16,'Canto di Natale',3,1843),(17,'Mrs Dalloway',11,1925),(18,'1984',4,1949),(19,'La fattoria degli animali',15,1945),(20,'I miserabili',6,1862),(21,'Madame Bovary',14,1856),(22,'Delitto e castigo',11,1866),(23,'I fratelli Karamazov',11,1880),(24,'Guerra e pace',6,1869),(25,'Anna Karenina',14,1877),(26,'Il vecchio e il mare',9,1952),(27,'Cent\'anni di solitudine',16,1967),(28,'Lo Hobbit',17,1937),(29,'Il Signore degli Anelli',17,1954);
+INSERT INTO `libri` VALUES (1,'La Divina Commedia',1,1321),(2,'Decameron',10,1353),(3,'I promessi sposi',6,1827),(4,'Canti',1,1831),(5,'Il fu Mattia Pascal',11,1904),(6,'Uno, nessuno e centomila',11,1926),(7,'L\'isola di Arturo',12,1957),(8,'La Storia',6,1974),(9,'Il barone rampante',3,1957),(10,'Il visconte dimezzato',3,1952),(11,'Il nome della rosa',2,1980),(12,'Il pendolo di Foucault',2,1988),(13,'Don Chisciotte della Mancia',9,1605),(14,'Orgoglio e pregiudizio',13,1813),(15,'Oliver Twist',14,1838),(16,'Canto di Natale',3,1843),(17,'Mrs Dalloway',11,1925),(18,'1984',4,1949),(19,'La fattoria degli animali',15,1945),(20,'I miserabili',6,1862),(21,'Madame Bovary',14,1856),(22,'Delitto e castigo',11,1866),(23,'I fratelli Karamazov',11,1880),(24,'Guerra e pace',6,1869),(25,'Anna Karenina',14,1877),(26,'Il vecchio e il mare',9,1952),(27,'Cent\'anni di solitudine',16,1967),(28,'Lo Hobbit',17,1937),(29,'Il Signore degli Anelli',17,1954),(32,'Lo spinterogeno',17,1932);
 /*!40000 ALTER TABLE `libri` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -174,6 +174,33 @@ LOCK TABLES `libri_autori` WRITE;
 INSERT INTO `libri_autori` VALUES (1,1),(2,2),(3,3),(4,4),(5,5),(6,5),(7,6),(8,6),(9,7),(10,7),(11,8),(12,8),(13,9),(14,11),(15,12),(16,12),(17,13),(18,14),(19,14),(20,15),(21,16),(22,17),(23,17),(24,18),(25,18),(26,19),(27,20);
 /*!40000 ALTER TABLE `libri_autori` ENABLE KEYS */;
 UNLOCK TABLES;
+
+--
+-- Table structure for table `utenti`
+--
+
+DROP TABLE IF EXISTS `utenti`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `utenti` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `username` varchar(50) NOT NULL,
+  `password` varchar(100) NOT NULL,
+  `ruolo` varchar(20) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `username` (`username`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `utenti`
+--
+
+LOCK TABLES `utenti` WRITE;
+/*!40000 ALTER TABLE `utenti` DISABLE KEYS */;
+INSERT INTO `utenti` VALUES (1,'admin','$2a$10$UR6ax0pQt.WbmwzPh38vc.0hMa2JH4bXQVfHC65UMIDJYQeaCVMAC','ADMIN'),(2,'pingu','$2a$10$NgSAB1Cy1g52BnqZGoWg9OJYUj54i1MMJqUQTlCP.vWc3Yeswdy6m','USER');
+/*!40000 ALTER TABLE `utenti` ENABLE KEYS */;
+UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -184,4 +211,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-05 20:19:02
+-- Dump completed on 2026-12-01 12:44:49

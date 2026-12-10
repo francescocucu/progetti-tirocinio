@@ -1,7 +1,3 @@
-SET FOREIGN_KEY_CHECKS = 0;
-TRUNCATE TABLE libri;
-TRUNCATE TABLE generi;
-SET FOREIGN_KEY_CHECKS = 1;
 
 INSERT INTO generi (id, nome) VALUES
   (1, 'Poesia'),

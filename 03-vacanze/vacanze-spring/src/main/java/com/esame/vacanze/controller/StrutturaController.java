@@ -65,4 +65,5 @@ public class StrutturaController {
         strutturaService.deleteByNome(nome);
     }
 
+    
 }

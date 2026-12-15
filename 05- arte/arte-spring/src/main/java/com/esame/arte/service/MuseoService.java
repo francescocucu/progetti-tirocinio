@@ -44,39 +44,39 @@ public class MuseoService {
         List<Museo> musei = MuseoRepository.findAll();
         List<MuseoDTO> risultato = new ArrayList<>();
 
-        for (Museo Museo : musei) { 
-            risultato.add(mapper.convertMuseoToMuseoDTO(Museo));
+        for (Museo museo : musei) { 
+            risultato.add(mapper.convertMuseoToMuseoDTO(museo));
         }
         return risultato;
 
     }
 
     public MuseoDTO findById(Integer id) {
-        Museo Museo = MuseoRepository.findById(id)
+        Museo museo = MuseoRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Museo con id " + id + " non trovata"));
 
-        return mapper.convertMuseoToMuseoDTO(Museo);
+        return mapper.convertMuseoToMuseoDTO(museo);
     }
 
     public List<MuseoDTO> findByFascia(Integer fascia) {
         List<Museo> musei = MuseoRepository.findByFascia(fascia);
         List<MuseoDTO> museiDTO = new ArrayList<>();
-        for (Museo Museo : musei) {
-            museiDTO.add(mapper.convertMuseoToMuseoDTO(Museo));
+        for (Museo museo : musei) {
+            museiDTO.add(mapper.convertMuseoToMuseoDTO(museo));
         }
         return museiDTO;
     }
 
-    public void addMuseo(MuseoForm MuseoForm) {
-        MuseoRepository.save(mapper.convertMuseoFormToMuseo(MuseoForm));
+    public void addMuseo(MuseoForm museoForm) {
+        MuseoRepository.save(mapper.convertMuseoFormToMuseo(museoForm));
     }
 
     // nell'update il convert non si usa!!
     public void updateMuseo(Integer id, MuseoForm MuseoForm) {
-        Museo Museo = MuseoRepository.findById(id)
+        Museo museo = MuseoRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Museo con id " + id + " non trovato"));
-        mapper.updateMuseo(Museo, MuseoForm);
-        MuseoRepository.save(Museo);
+        mapper.updateMuseo(museo, MuseoForm);
+        MuseoRepository.save(museo);
     }
 
 
@@ -87,10 +87,10 @@ public class MuseoService {
 
     @Transactional
     public void deleteById(Integer id) {
-        Museo Museo = MuseoRepository.findById(id)
+        Museo museo = MuseoRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Museo con id " + id + " non trovata"));
         OperaRepository.deleteByMuseoId(id); //per cancellare le fk prima
-        MuseoRepository.delete(Museo);
+        MuseoRepository.delete(museo);
     }
 
 

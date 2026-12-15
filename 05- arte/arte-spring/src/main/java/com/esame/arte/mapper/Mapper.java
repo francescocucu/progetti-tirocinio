@@ -12,39 +12,39 @@ import com.esame.arte.entity.Museo;
 public class Mapper {
 
 
-    public MuseoDTO convertMuseoToMuseoDTO (Museo Museo){
+    public MuseoDTO convertMuseoToMuseoDTO (Museo museo){
         
-        MuseoDTO MuseoDTO = new MuseoDTO();
+        MuseoDTO museoDTO = new MuseoDTO();
 
-        MuseoDTO.setId(Museo.getId());
-        MuseoDTO.setNome(Museo.getNome());
-        MuseoDTO.setCitta(Museo.getCitta());
-        MuseoDTO.setFascia(Museo.getFascia());
-        MuseoDTO.setTipo(Museo.getTipo());
-        MuseoDTO.setServizi(Museo.getServizi());
+        museoDTO.setId(museo.getId());
+        museoDTO.setNome(museo.getNome());
+        museoDTO.setCitta(museo.getCitta());
+        museoDTO.setFascia(museo.getFascia());
+        museoDTO.setTipo(museo.getTipo());
+        museoDTO.setServizi(museo.getServizi());
        
-        return MuseoDTO;
+        return museoDTO;
     }
 
-    public Museo convertMuseoFormToMuseo (MuseoForm MuseoForm){
-        Museo Museo = new Museo();
+    public Museo convertMuseoFormToMuseo (MuseoForm museoForm){
+        Museo museo = new Museo();
 
-        Museo.setNome(MuseoForm.getNome());
-        Museo.setCitta(MuseoForm.getCitta());
-        Museo.setFascia(MuseoForm.getFascia());
-        Museo.setTipo(MuseoForm.getTipo());
-        Museo.setServizi(MuseoForm.getServizi());
+        museo.setNome(museoForm.getNome());
+        museo.setCitta(museoForm.getCitta());
+        museo.setFascia(museoForm.getFascia());
+        museo.setTipo(museoForm.getTipo());
+       museo.setServizi(museoForm.getServizi());
         
-        return Museo;
+        return museo;
 
     }
 
-    public void updateMuseo(Museo Museo, MuseoForm MuseoForm){
-        Museo.setNome(MuseoForm.getNome());
-        Museo.setCitta(MuseoForm.getCitta());
-        Museo.setFascia(MuseoForm.getFascia());
-        Museo.setTipo(MuseoForm.getTipo());
-        Museo.setServizi(MuseoForm.getServizi());
+    public void updateMuseo(Museo museo, MuseoForm museoForm){
+        museo.setNome(museoForm.getNome());
+        museo.setCitta(museoForm.getCitta());
+        museo.setFascia(museoForm.getFascia());
+        museo.setTipo(museoForm.getTipo());
+        museo.setServizi(museoForm.getServizi());
     }
 
 }

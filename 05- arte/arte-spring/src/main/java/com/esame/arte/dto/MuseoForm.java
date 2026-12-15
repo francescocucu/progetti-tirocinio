@@ -2,11 +2,12 @@ package com.esame.arte.dto;
 
 public class MuseoForm {
 
-    public String nome;
-    public String citta;
-    public String tipo;
-    public Integer fascia;
-    public String servizi;
+    private String nome;
+    private String citta;
+    private String tipo;
+    private Integer fascia;
+    private String servizi;
+
 
     public String getNome() {
         return nome;
@@ -14,14 +15,12 @@ public class MuseoForm {
     public void setNome(String nome) {
         this.nome = nome;
     }
-
-     public String getCitta() {
+    public String getCitta() {
         return citta;
     }
     public void setCitta(String citta) {
         this.citta = citta;
-    }  
-    
+    }
     public String getTipo() {
         return tipo;
     }
@@ -42,9 +41,8 @@ public class MuseoForm {
     }
     public MuseoForm() {
     }
-   
 
     
-    
 
+    
 }
